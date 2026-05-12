@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore – Tu tienda de tecnología en línea</title>
+    <meta name="description" content="Tienda en línea de tecnología con los mejores productos al mejor precio.">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJGEQBBRP8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-CJGEQBBRP8');
+
+        function trackPageView(pagePath, pageTitle) {
+            gtag('config', 'G-CJGEQBBRP8', {
+                'page_path': pagePath,
+                'page_title': pageTitle
+            });
+        }
+
+        function trackEvent(category, action, label, value) {
+            gtag('event', action, {
+                'event_category': category,
+                'event_label': label,
+                'value': value
+            });
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --light: #f1f1f1;
+            --white: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 16px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--primary);
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            height: 64px;
+        }
+
+        .nav-brand {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand span { color: var(--highlight); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--white);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--highlight);
+            color: white !important;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover { transform: scale(1.05); }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT */
+        .page-container {
+            margin-top: 64px;
+            min-height: calc(100vh - 64px);
+        }
+
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span { color: var(--highlight); }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-btn {
+            background: var(--highlight);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,69,96,0.4); }
+
+        /* SECCIONES */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* PRODUCTOS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent);
+        }
+
+        .product-info {
+            padding: 1.2rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+
+        .product-info .desc {
+            color: var(--text-light);
+            font-size: 0.88rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--highlight);
+        }
+
+        .product-price small {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.7rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .btn-add:hover { background: var(--highlight); }
+
+        /* DETALLE PRODUCTO */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px; right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover { color: var(--highlight); }
+
+        .modal-img {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: var(--accent);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-body h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body p { color: var(--text-light); margin-bottom: 1rem; }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--highlight);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--highlight); }
+        .btn-secondary { background: var(--light); color: var(--text); }
+        .btn-secondary:hover { background: #ddd; }
+
+        /* CARRITO */
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .cart-empty span { font-size: 4rem; display: block; margin-bottom: 1rem; }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-item-icon {
+            font-size: 2.5rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-details { flex: 1; }
+        .cart-item-details h4 { color: var(--primary); }
+        .cart-item-details p { color: var(--text-light); font-size: 0.9rem; }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--highlight);
+            font-size: 1.1rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-item-remove:hover { color: var(--highlight); }
+
+        .cart-summary {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .cart-row.total {
+            border-top: 2px solid var(--light);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--highlight);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-checkout:hover { background: #c0392b; transform: translateY(-1px); }
+
+        /* CONTACTO */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea { height: 120px; resize: vertical; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover { background: var(--accent); }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: #27ae60;
+            font-size: 1.1rem;
+        }
+
+        .form-success span { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+        /* CATEGORIAS */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* FEATURES */
+        .features {
+            background: var(--white);
+            padding: 3rem 2rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .feature-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 3000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .site-footer a { color: var(--white); text-decoration: none; }
+
+        /* RESPONSIVE */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+            .section { padding: 2rem 1rem; }
+            .modal-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#inicio" class="nav-brand" onclick="navigateTo('inicio')">Tech<span>Store</span></a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio" class="active" onclick="navigateTo('inicio')">Inicio</a></li>
+            <li><a href="#productos" onclick="navigateTo('productos')">Productos</a></li>
+            <li><a href="#carrito" onclick="navigateTo('carrito')">
+                🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+            </a></li>
+            <li><a href="#contacto" onclick="navigateTo('contacto')">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE CONTAINER -->
+    <div class="page-container">
+
+        <!-- INICIO -->
+        <section class="page active" id="page-inicio">
+            <div class="hero">
+                <h1>Bienvenido a <span>TechStore</span></h1>
+                <p>Tu tienda de tecnología en línea. Descubre los mejores productos con precios increíbles y envío a todo el país.</p>
+                <button class="hero-btn" onclick="navigateTo('productos')">Ver Productos</button>
+            </div>
+
+            <div class="features">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">🚚</div>
+                        <h3>Envío Gratis</h3>
+                        <p>En pedidos mayores a $45.000 COP en toda Colombia.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔒</div>
+                        <h3>Pago Seguro</h3>
+                        <p>Transacciones protegidas con cifrado SSL de 256 bits.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📦</div>
+                        <h3>Devoluciones Fáciles</h3>
+                        <p>30 días para devolver tu producto sin complicaciones.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h3>Soporte 24/7</h3>
+                        <p>Nuestro equipo siempre disponible para ayudarte.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section class="page" id="page-productos">
+            <div class="section">
+                <h2 class="section-title">Nuestros Productos</h2>
+                <p class="section-subtitle">Explora nuestro catálogo de tecnología de vanguardia</p>
+
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+                    <button class="filter-btn" onclick="filterProducts('accesorios', this)">Accesorios</button>
+                    <button class="filter-btn" onclick="filterProducts('audifonos', this)">Audífonos</button>
+                    <button class="filter-btn" onclick="filterProducts('smartwatch', this)">Smartwatches</button>
+                    <button class="filter-btn" onclick="filterProducts('teclados', this)">Teclados</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Productos generados por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- DETALLE PRODUCTO MODAL -->
+        <div class="modal-overlay" id="productModal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <div class="modal-img" id="modalImg"></div>
+                <div class="modal-body">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDesc"></p>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="modalAddCart" onclick="addToCartFromModal()">Agregar al Carrito</button>
+                        <button class="btn-secondary" onclick="closeModal()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARRITO -->
+        <section class="page" id="page-carrito">
+            <div class="section">
+                <h2 class="section-title">Mi Carrito de Compras</h2>
+                <p class="section-subtitle">Revisa los productos que deseas adquirir</p>
+
+                <div id="cartContent"></div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="page" id="page-contacto">
+            <div class="section">
+                <h2 class="section-title">Contáctanos</h2>
+                <p class="section-subtitle">Estamos aquí para ayudarte. Envíanos un mensaje.</p>
+
+                <div class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Nombre completo *</label>
+                        <input type="text" id="contactName" placeholder="Ej. Juan Pérez García" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Correo electrónico *</label>
+                        <input type="email" id="contactEmail" placeholder="Ej. juan@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Asunto *</label>
+                        <select id="contactSubject" required>
+                            <option value="">Selecciona un asunto</option>
+                            <option value="soporte">Soporte técnico</option>
+                            <option value="pedido">Seguimiento de pedido</option>
+                            <option value="devolucion">Devolución</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Mensaje *</label>
+                        <textarea id="contactMessage" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button class="btn-submit" onclick="submitContactForm()">Enviar Mensaje</button>
+                </div>
+
+                <div class="form-success" id="formSuccess">
+                    <span>✅</span>
+                    <h3>¡Mensaje enviado con éxito!</h3>
+                    <p>Nos pondremos en contacto contigo pronto.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer" style="margin-top:0;">
+            <p>© 2026 TechStore — Todos los derechos reservados | <a href="#contacto" onclick="navigateTo('contacto')">Contacto</a></p>
+        </footer>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== DATOS ====================
+        // Precios convertidos de MXN a COP (tasa: 1 MXN ≈ 90 COP)
+        let cart = [];
+
+        const products = [
+            { id: 1, name: "Audífonos Bluetooth Pro", desc: "Audífonos inalámbricos con cancelación de ruido, 30h de batería.", price: 54000, originalPrice: 72000, category: "audifonos", icon: "🎧" },
+            { id: 2, name: "Smartwatch UltraFit", desc: "Reloj inteligente con monitor de ritmo cardíaco y GPS integrado.", price: 81000, originalPrice: 99000, category: "smartwatch", icon: "⌚" },
+            { id: 3, name: "Teclado Mecánico RGB", desc: "Teclado con switches Cherry MX y retroiluminación personalizable.", price: 67000, originalPrice: null, category: "teclados", icon: "⌨️" },
+            { id: 4, name: "Mouse Ergonómico Wireless", desc: "Mouse inalámbrico ergonómico con sensor de 12000 DPI.", price: 40000, originalPrice: 50000, category: "accesorios", icon: "🖱️" },
+            { id: 5, name: "Cargador USB-C GaN 65W", desc: "Cargador compacto compatible con laptops, tablets y smartphones.", price: 31000, originalPrice: null, category: "accesorios", icon: "🔌" },
+            { id: 6, name: "Audífonos Gaming X7", desc: "Audífonos con micrófono retráctil y sonido envolvente 7.1.", price: 63000, originalPrice: 81000, category: "audifonos", icon: "🎮" },
+            { id: 7, name: "Smartwatch Lite", desc: "Reloj inteligente económico con notificaciones y monitoreo de sueño.", price: 36000, originalPrice: null, category: "smartwatch", icon: "⌚" },
+            { id: 8, name: "Hub USB-C 7 en 1", desc: "Adaptador multipuerto con HDMI, USB 3.0, SD y más.", price: 45000, originalPrice: 58000, category: "accesorios", icon: "🔗" },
+            { id: 9, name: "Teclado Low-Profile", desc: "Teclado slim con teclas silenciosas y diseño minimalista.", price: 50000, originalPrice: null, category: "teclados", icon: "⌨️" },
+            { id: 10, name: "Audífonos Deportivos IPX7", desc: "Audífonos resistentes al agua ideales para ejercicio.", price: 37000, originalPrice: 45000, category: "audifonos", icon: "🎧" },
+            { id: 11, name: "Smartwatch Sport", desc: "Reloj deportivo con pulsómetro y resistencia al agua 5ATM.", price: 90000, originalPrice: 117000, category: "smartwatch", icon: "⌚" },
+            { id: 12, name: "Mouse Pad XXL RGB", desc: "Alfombrilla XXL con iluminación LED perimetral.", price: 27000, originalPrice: null, category: "accesorios", icon: "🖱️" },
+        ];
+
+        // ==================== NAVEGACIÓN SPA ====================
+        function navigateTo(page) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+            // Mostrar la página seleccionada
+            const target = document.getElementById('page-' + page);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Actualizar activo en navbar
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                const targetPage = a.getAttribute('href').replace('#', '');
+                if (targetPage === page) {
+                    a.classList.add('active');
+                }
+            });
+
+            // Track page view en Google Analytics
+            const pagePaths = {
+                'inicio': '/inicio',
+                'productos': '/productos',
+                'carrito': '/carrito',
+                'contacto': '/contacto'
+            };
+            const pageTitles = {
+                'inicio': 'Inicio - TechStore',
+                'productos': 'Productos - TechStore',
+                'carrito': 'Carrito - TechStore',
+                'contacto': 'Contacto - TechStore'
+            };
+
+            trackPageView(pagePaths[page] || '/' + page, pageTitles[page] || 'TechStore');
+
+            // track event
+            trackEvent('Navegación', 'cambio_pagina', page, 1);
+
+            // Track de categoría cuando se visita productos
+            if (page === 'productos') {
+                trackEvent('Productos', 'ver_catalogo', 'todos', products.length);
+            }
+
+            // Cerrar menú mobile
+            document.getElementById('navLinks').classList.remove('mobile-open');
+
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Si es carrito, renderizar
+            if (page === 'carrito') renderCart();
+
+            // Si es productos, renderizar
+            if (page === 'productos') renderProducts();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('mobile-open');
+        }
+
+        // ==================== PRODUCTOS ====================
+        function renderProducts(filter = 'todos') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card" onclick="openProductModal(${p.id})">
+                    <div class="product-img">${p.icon}</div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="desc">${p.desc}</p>
+                        <div class="product-price">
+                            $${p.price.toLocaleString('es-CO')} COP
+                            ${p.originalPrice ? `<small>$${p.originalPrice.toLocaleString('es-CO')} COP</small>` : ''}
+                        </div>
+                        <button class="btn-add" onclick="event.stopPropagation(); addToCart(${p.id})">
+                            🛒 Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(category);
+            trackEvent('Productos', 'filtrar_categoria', category, 1);
+        }
+
+        function openProductModal(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+
+            document.getElementById('modalImg').textContent = p.icon;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalDesc').textContent = p.desc;
+            document.getElementById('modalPrice').textContent = `$${p.price.toLocaleString('es-CO')} COP`;
+            document.getElementById('modalAddCart').onclick = () => addToCartFromModal(p.id);
+            document.getElementById('productModal').classList.add('active');
+
+            trackEvent('Productos', 'ver_detalle', p.name, 1);
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function addToCart(productId) {
+            const p = products.find(prod => prod.id === productId);
+            if (!p) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...p, qty: 1 });
+            }
+
+            updateCartBadge();
+            showToast(`${p.name} agregado al carrito`);
+            trackEvent('Carrito', 'agregar_producto', p.name, p.price);
+        }
+
+        function addToCartFromModal(productId) {
+            addToCart(productId);
+            closeModal();
+        }
+
+        // ==================== CARRITO ====================
+        function updateCartBadge() {
+            const total = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = total;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <span>🛒</span>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Explora nuestros productos y agrega lo que más te guste.</p>
+                        <button class="hero-btn" style="margin-top:1rem;" onclick="navigateTo('productos')">Ver Productos</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const envio = subtotal >= 45000 ? 0 : 7200;
+            const total = subtotal + envio;
+
+            container.innerHTML = `
+                <div class="cart-items">
+                    ${cart.map((item, i) => `
+                        <div class="cart-item">
+                            <div class="cart-item-icon">${item.icon}</div>
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p>Cantidad: ${item.qty} × $${item.price.toLocaleString('es-CO')}</p>
+                            </div>
+                            <div class="cart-item-price">$${(item.price * item.qty).toLocaleString('es-CO')} COP</div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${i})" title="Eliminar">✕</button>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-row">
+                        <span>Subtotal</span>
+                        <span>$${subtotal.toLocaleString('es-CO')} COP</span>
+                    </div>
+                    <div class="cart-row">
+                        <span>Envío</span>
+                        <span>${envio === 0 ? '🆓 Gratis' : '$' + envio.toLocaleString('es-CO') + ' COP'}</span>
+                    </div>
+                    <div class="cart-row total">
+                        <span>Total</span>
+                        <span>$${total.toLocaleString('es-CO')} COP</span>
+                    </div>
+                    <button class="btn-checkout" onclick="simulateCheckout()">Finalizar Compra</button>
+                </div>
+            `;
+        }
+
+        function removeFromCart(index) {
+            const removed = cart.splice(index, 1)[0];
+            updateCartBadge();
+            renderCart();
+            showToast(`${removed.name} eliminado del carrito`);
+            trackEvent('Carrito', 'eliminar_producto', removed.name, removed.price);
+        }
+
+        function simulateCheckout() {
+            trackEvent('Carrito', 'iniciar_checkout', 'pago', cart.reduce((s, i) => s + i.price * i.qty, 0));
+            showToast('¡Compra simulada con éxito! Gracias por tu preferencia. 🎉');
+            cart = [];
+            updateCartBadge();
+            renderCart();
+        }
+
+        // ==================== CONTACTO ====================
+        function submitContactForm() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                showToast('Por favor, completa todos los campos obligatorios.');
+                return;
+            }
+
+            // Simular envío
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+
+            trackEvent('Contacto', 'enviar_formulario', subject, 1);
+
+            // Reset después de 5 segundos
+            setTimeout(() => {
+                document.getElementById('contactForm').style.display = 'block';
+                document.getElementById('formSuccess').style.display = 'none';
+                document.getElementById('contactName').value = '';
+                document.getElementById('contactEmail').value = '';
+                document.getElementById('contactSubject').value = '';
+                document.getElementById('contactMessage').value = '';
+            }, 5000);
+        }
+
+        // ==================== UTILIDADES ====================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configuración inicial de Google Analytics para la página de inicio
+            trackPageView('/inicio', 'Inicio - TechStore');
+
+            // Renderizar productos
+            renderProducts();
+
+            // Cerrar modal al hacer clic fuera
+            document.getElementById('productModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            // Cerrar modal con Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
+
+</body>
+</html>
